@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Untitled Project</title><meta name="title" content="Untitled Project"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Cybernetic QA Field Engine</title>
+  <style>
+    :root {
+      --bg-dark: #0a0f1d;
+      --card-bg: rgba(16, 24, 48, 0.75);
+      --border-glow: rgba(37, 99, 235, 0.2);
+      --border-glow-focus: rgba(37, 99, 235, 0.6);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      
+      --neon-blue: #38bdf8;
+      --neon-green: #4ade80;
+      --neon-red: #f87171;
+      --neon-orange: #fb923c;
+      --neon-purple: #c084fc;
+      
+      --shadow-green: rgba(74, 222, 128, 0.15);
+      --shadow-red: rgba(248, 113, 113, 0.15);
+      --shadow-blue: rgba(56, 189, 248, 0.2);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(88, 28, 135, 0.1) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      padding: 20px 15px;
+      max-width: 850px;
+      margin: 0 auto;
+      letter-spacing: -0.01em;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .section-title {
+      margin-top: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--neon-blue);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: var(--neon-blue);
+      box-shadow: 0 0 8px var(--neon-blue);
+      border-radius: 2px;
+    }
+
+    .progress-container {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 2px;
+    }
+    
+    .progress-bar {
+      background: linear-gradient(90deg, #2563eb, var(--neon-blue));
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+      color: #fff;
+      text-align: center;
+      padding: 6px 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: 20px;
+      width: 0%;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 16px 12px;
+      border-radius: 12px;
+      text-align: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .stat-card:hover {
+      background: rgba(255, 255, 255, 0.04);
+      transform: translateY(-2px);
+    }
+
+    .stat-card .label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .stat-card .num {
+      display: block;
+      font-size: 1.75rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge {
+      font-size: 0.65rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: inline-block;
+      border: 1px solid transparent;
+    }
+    .badge.critical { 
+      background: rgba(239, 68, 68, 0.15); 
+      color: var(--neon-red); 
+      border-color: rgba(239, 68, 68, 0.3);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.1);
+    }
+    .badge.medium { 
+      background: rgba(249, 115, 22, 0.15); 
+      color: var(--neon-orange); 
+      border-color: rgba(249, 115, 22, 0.3);
+    }
+    .badge.low { 
+      background: rgba(192, 132, 252, 0.15); 
+      color: var(--neon-purple); 
+      border-color: rgba(192, 132, 252, 0.3);
+    }
+
+    .qa-item-container {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 18px 0;
+    }
+    .qa-item-container:last-child {
+      border-bottom: none;
+    }
+    .qa-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .item-label-group {
+      flex: 1;
+      min-width: 240px;
+    }
+    .item-text {
+      font-size: 0.95rem;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .status-toggle-group {
+      display: flex;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+    }
+    .status-toggle-group input[type="radio"] {
+      display: none;
+    }
+    .status-toggle-group label {
+      padding: 8px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      min-width: 50px;
+      text-align: center;
+      user-select: none;
+    }
+    
+    .status-toggle-group input[value="pass"]:checked + label {
+      background-color: rgba(74, 222, 128, 0.2);
+      color: var(--neon-green);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      box-shadow: 0 0 12px var(--shadow-green);
+    }
+    
+    .status-toggle-group input[value="fail"]:checked + label {
+      background-color: rgba(248, 113, 113, 0.2);
+      color: var(--neon-red);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      box-shadow: 0 0 12px var(--shadow-red);
+    }
+
+    .failure-details, .load-test-details {
+      background: rgba(30, 41, 59, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 18px;
+      margin-top: 14px;
+      border-radius: 8px;
+      animation: expandPanel 0.3s ease-out;
+    }
+    
+    .failure-details {
+      background: rgba(248, 113, 113, 0.03);
+      border: 1px solid rgba(248, 113, 113, 0.2);
+      box-shadow: inset 4px 0 0 0 var(--neon-red);
+    }
+
+    .load-test-details {
+      background: rgba(56, 189, 248, 0.03);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      box-shadow: inset 4px 0 0 0 var(--neon-blue);
+    }
+
+    @keyframes expandPanel {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+    .field-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+    }
+    .field-group textarea, .field-group input[type="text"], .field-group input[type="number"], .field-group select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
+    }
+    .field-group textarea {
+      resize: vertical;
+    }
+    .field-group select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+      padding-right: 40px;
+    }
+    .field-group textarea:focus, .field-group input[type="text"]:focus, .field-group input[type="number"]:focus, .field-group select:focus {
+      outline: none;
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15), inset 0 1px 2px rgba(0,0,0,0.4);
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .action-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 40px 0 60px 0;
+    }
+    .btn-submit {
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 16px 40px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 100%;
+    }
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+      transform: translateY(-1px);
+    }
+    .btn-copy {
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: var(--neon-green);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      padding: 14px 40px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 100%;
+    }
+    .btn-copy:hover {
+      background: rgba(74, 222, 128, 0.1);
+      box-shadow: 0 0 15px rgba(74, 222, 128, 0.2);
+    }
+    .validation-error-msg {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-top: 16px;
+      display: none;
+      font-size: 0.9rem;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+    
+    .report-preview-box {
+      background: #05070f;
+      border: 1px dashed rgba(255,255,255,0.15);
+      font-family: 'Courier New', Courier, monospace;
+      color: #38bdf8;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      display: none;
+      margin-top: 15px;
+      width: 100%;             
+      box-sizing: border-box;  
+      overflow-x: auto;        
+    }
+  </style>
+
+
+
+<form id="qaForm">
+  
+  <div class="card">
+    <h2 class="section-title">System Identification Core</h2>
+    <div class="field-group" style="margin-bottom: 18px;">
+      <label for="technician_name">Technician Credentials</label>
+      <input type="text" id="technician_name" name="technician_name" placeholder="Input Operator Signature..." required="">
+    </div>
+    <div class="field-group">
+      <label for="inverter_brand" style="color: var(--neon-blue);">Select System Architecture Hardware</label>
+      <select id="inverter_brand" name="inverter_brand">
+        <option value="deye">Deye Hardware Matrix</option>
+        <option value="sungrow">Sungrow Hardware Matrix</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card" id="global-dashboard" style="background: rgba(11, 19, 43, 0.85); border-color: rgba(56, 189, 248, 0.25);">
+    <h2 class="section-title" style="color: #fff;">Telemetry Operations Matrix</h2>
+    <div class="progress-container">
+      <div class="progress-bar" id="global-progress">0% Operational Telemetry Checked</div>
+    </div>
+    <div class="dashboard-grid">
+      <div class="stat-card">
+        <span class="label">Total Points</span>
+        <span class="num" id="stat-total" style="color: var(--neon-blue);">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="label">Committed</span>
+        <span class="num" id="stat-completed" style="color: #fff;">0</span>
+      </div>
+      <div class="stat-card" id="stat-passes-container" style="border-bottom: 3px solid var(--neon-green);">
+        <span class="label" style="color: var(--neon-green);">Nominal</span>
+        <span class="num" id="stat-passes" style="color: var(--neon-green);">0</span>
+      </div>
+      <div class="stat-card" id="stat-failures-container" style="border-bottom: 3px solid var(--neon-red);">
+        <span class="label" style="color: var(--neon-red);">Anomalies</span>
+        <span class="num" id="stat-failures" style="color: var(--neon-red);">0</span>
+      </div>
+      <div class="stat-card" id="stat-critical-container" style="border-bottom: 3px solid var(--text-muted);">
+        <span class="label">Fault Alerts</span>
+        <span class="num" id="stat-critical">0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card qa-section" id="dc-wiring-card">
+    <h2 class="section-title">1. DC Wiring QA Matrix</h2>
+    <div class="progress-container">
+      <div class="progress-bar" id="dc-wiring-progress">0% Complete</div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Correct DC polarity orientation mapping</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="dc1_p" name="dc1" value="pass" class="qa-radio" required="">
+            <label for="dc1_p">Pass</label>
+            <input type="radio" id="dc1_f" name="dc1" value="fail" class="qa-radio">
+            <label for="dc1_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="dc1-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="dc1_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="dc1_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">MC4 connection points properly crimped and seated</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="dc2_p" name="dc2" value="pass" class="qa-radio" required="">
+            <label for="dc2_p">Pass</label>
+            <input type="radio" id="dc2_f" name="dc2" value="fail" class="qa-radio">
+            <label for="dc2_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="dc2-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="dc2_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="dc2_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Structural isolation verification (No exposed copper wires)</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="dc3_p" name="dc3" value="pass" class="qa-radio" required="">
+            <label for="dc3_p">Pass</label>
+            <input type="radio" id="dc3_f" name="dc3" value="fail" class="qa-radio">
+            <label for="dc3_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="dc3-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="dc3_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="dc3_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">DC path routing completely secured inside containment conduit</span>
+            <span class="badge medium">MEDIUM</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="dc4_p" name="dc4" value="pass" class="qa-radio" required="">
+            <label for="dc4_p">Pass</label>
+            <input type="radio" id="dc4_f" name="dc4" value="fail" class="qa-radio">
+            <label for="dc4_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="dc4-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="dc4_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="dc4_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Proper cable tie structural support distribution</span>
+            <span class="badge low">LOW</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="dc5_p" name="dc5" value="pass" class="qa-radio" required="">
+            <label for="dc5_p">Pass</label>
+            <input type="radio" id="dc5_f" name="dc5" value="fail" class="qa-radio">
+            <label for="dc5_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="dc5-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="dc5_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="dc5_correction"></textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card qa-section inverter-sub-section" id="deye-card">
+    <h2 class="section-title" style="color: var(--neon-purple);">2. Deye Operating Firmware Parameters</h2>
+    <div class="progress-container">
+      <div class="progress-bar" id="deye-progress">0% Complete</div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Grid Configuration Mode set to Puerto Rico (60Hz)</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="deye1_p" name="deye1" value="pass" class="qa-radio">
+            <label for="deye1_p">Pass</label>
+            <input type="radio" id="deye1_f" name="deye1" value="fail" class="qa-radio">
+            <label for="deye1_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="deye1-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="deye1_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="deye1_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Zero Export suppression function engaged</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="deye2_p" name="deye2" value="pass" class="qa-radio">
+            <label for="deye2_p">Pass</label>
+            <input type="radio" id="deye2_f" name="deye2" value="fail" class="qa-radio">
+            <label for="deye2_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="deye2-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="deye2_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="deye2_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Max solar generation constraints configured</span>
+            <span class="badge medium">MEDIUM</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="deye3_p" name="deye3" value="pass" class="qa-radio">
+            <label for="deye3_p">Pass</label>
+            <input type="radio" id="deye3_f" name="deye3" value="fail" class="qa-radio">
+            <label for="deye3_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="deye3-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="deye3_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="deye3_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Time of Use (TOU) chronograph maps loaded</span>
+            <span class="badge low">LOW</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="deye4_p" name="deye4" value="pass" class="qa-radio">
+            <label for="deye4_p">Pass</label>
+            <input type="radio" id="deye4_f" name="deye4" value="fail" class="qa-radio">
+            <label for="deye4_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="deye4-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="deye4_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="deye4_correction"></textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card qa-section inverter-sub-section" id="sungrow-card" style="display:none;">
+    <h2 class="section-title" style="color: var(--neon-orange);">2. Sungrow Operating Firmware Parameters</h2>
+    <div class="progress-container">
+      <div class="progress-bar" id="sungrow-progress">0% Complete</div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Country Array Set adjusted to Others (60Hz)</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="sun1_p" name="sun1" value="pass" class="qa-radio">
+            <label for="sun1_p">Pass</label>
+            <input type="radio" id="sun1_f" name="sun1" value="fail" class="qa-radio">
+            <label for="sun1_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="sun1-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="sun1_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="sun1_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Feed-in Limitation enabled &amp; Value clamped at 0 kW</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="sun2_p" name="sun2" value="pass" class="qa-radio">
+            <label for="sun2_p">Pass</label>
+            <input type="radio" id="sun2_f" name="sun2" value="fail" class="qa-radio">
+            <label for="sun2_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="sun2-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="sun2_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="sun2_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Grid Telemetry Mode explicitly targeted to CT</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="sun3_p" name="sun3" value="pass" class="qa-radio">
+            <label for="sun3_p">Pass</label>
+            <input type="radio" id="sun3_f" name="sun3" value="fail" class="qa-radio">
+            <label for="sun3_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="sun3-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="sun3_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="sun3_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">CT Ratio Calibration Configured (Primary 100A / Secondary 50mA)</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="sun4_p" name="sun4" value="pass" class="qa-radio">
+            <label for="sun4_p">Pass</label>
+            <input type="radio" id="sun4_f" name="sun4" value="fail" class="qa-radio">
+            <label for="sun4_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="sun4-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="sun4_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="sun4_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Active Battery Configuration matched to Lithium Battery architecture</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="sun5_p" name="sun5" value="pass" class="qa-radio">
+            <label for="sun5_p">Pass</label>
+            <input type="radio" id="sun5_f" name="sun5" value="fail" class="qa-radio">
+            <label for="sun5_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="sun5-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="sun5_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="sun5_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">EMS Intelligent Algorithm set to Self-Consumption profile</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="sun6_p" name="sun6" value="pass" class="qa-radio">
+            <label for="sun6_p">Pass</label>
+            <input type="radio" id="sun6_f" name="sun6" value="fail" class="qa-radio">
+            <label for="sun6_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="sun6-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="sun6_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="sun6_correction"></textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card qa-section" id="ac-wiring-card">
+    <h2 class="section-title">3. AC Wiring Interconnection Matrix</h2>
+    <div class="progress-container">
+      <div class="progress-bar" id="ac-wiring-progress">0% Complete</div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Correct thermal breaker sizing verification</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="ac1_p" name="ac1" value="pass" class="qa-radio" required="">
+            <label for="ac1_p">Pass</label>
+            <input type="radio" id="ac1_f" name="ac1" value="fail" class="qa-radio">
+            <label for="ac1_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="ac1-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="ac1_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="ac1_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">AC bus terminal conductors properly terminated</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="ac2_p" name="ac2" value="pass" class="qa-radio" required="">
+            <label for="ac2_p">Pass</label>
+            <input type="radio" id="ac2_f" name="ac2" value="fail" class="qa-radio">
+            <label for="ac2_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="ac2-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="ac2_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="ac2_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Chassis system ground wire firmly connected</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="ac3_p" name="ac3" value="pass" class="qa-radio" required="">
+            <label for="ac3_p">Pass</label>
+            <input type="radio" id="ac3_f" name="ac3" value="fail" class="qa-radio">
+            <label for="ac3_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="ac3-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="ac3_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="ac3_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Neutral conductor verification correct</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="ac4_p" name="ac4" value="pass" class="qa-radio" required="">
+            <label for="ac4_p">Pass</label>
+            <input type="radio" id="ac4_f" name="ac4" value="fail" class="qa-radio">
+            <label for="ac4_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="ac4-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="ac4_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="ac4_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Thermal check validation (No overheating marks observed)</span>
+            <span class="badge medium">MEDIUM</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="ac5_p" name="ac5" value="pass" class="qa-radio" required="">
+            <label for="ac5_p">Pass</label>
+            <input type="radio" id="ac5_f" name="ac5" value="fail" class="qa-radio">
+            <label for="ac5_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="ac5-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="ac5_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="ac5_correction"></textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card qa-section" id="smart-meter-card">
+    <h2 class="section-title">4. SMART Meter Telemetry QA</h2>
+    <div class="progress-container">
+      <div class="progress-bar" id="smart-meter-progress">0% Complete</div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">CT clamp-on physical directional orientation alignment</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="smart1_p" name="smart1" value="pass" class="qa-radio" required="">
+            <label for="smart1_p">Pass</label>
+            <input type="radio" id="smart1_f" name="smart1" value="fail" class="qa-radio">
+            <label for="smart1_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="smart1-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="smart1_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="smart1_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Data link communication structural cable secured</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="smart2_p" name="smart2" value="pass" class="qa-radio" required="">
+            <label for="smart2_p">Pass</label>
+            <input type="radio" id="smart2_f" name="smart2" value="fail" class="qa-radio">
+            <label for="smart2_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="smart2-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="smart2_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="smart2_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text">Import/export directional flow reading verified working</span>
+            <span class="badge critical">CRITICAL</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="smart3_p" name="smart3" value="pass" class="qa-radio" required="">
+            <label for="smart3_p">Pass</label>
+            <input type="radio" id="smart3_f" name="smart3" value="fail" class="qa-radio">
+            <label for="smart3_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="failure-details" id="smart3-details" style="display: none;">
+        <div class="field-group"><label>Anomaly Signature:</label><textarea id="smart3_reason"></textarea></div>
+        <div class="field-group"><label>Mitigation Execution Protocol:</label><textarea id="smart3_correction"></textarea></div>
+      </div>
+    </div>
+
+    <div class="qa-item-container">
+      <fieldset style="border:none; margin:0; padding:0;">
+        <div class="qa-item">
+          <legend class="item-label-group">
+            <span class="item-text" style="color: var(--neon-blue); font-weight: 700;">System Induced Load Test Execution</span>
+            <span class="badge critical">LOAD ENGINE</span>
+          </legend>
+          <div class="status-toggle-group">
+            <input type="radio" id="smart_load_p" name="smart_load" value="pass" class="qa-radio" required="">
+            <label for="smart_load_p">Pass</label>
+            <input type="radio" id="smart_load_f" name="smart_load" value="fail" class="qa-radio">
+            <label for="smart_load_f">Fail</label>
+          </div>
+        </div>
+      </fieldset>
+      
+      <div class="load-test-details" id="smart_load-container" style="display: none;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+          <div class="field-group">
+            <label for="load_baseload">Baseload Demand (kW)</label>
+            <input type="number" step="0.1" id="load_baseload" placeholder="e.g. 1.2">
+          </div>
+          <div class="field-group">
+            <label for="load_induced">Induced Load (kW)</label>
+            <input type="number" step="0.1" id="load_induced" placeholder="e.g. 5.5">
+          </div>
+        </div>
+        
+        <div class="failure-details" id="smart_load-details" style="display: none; margin-top: 0;">
+          <div class="field-group"><label>Load Fault/Drop Signature:</label><textarea id="smart_load_reason"></textarea></div>
+          <div class="field-group"><label>Emergency Disconnect Resolution:</label><textarea id="smart_load_correction"></textarea></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="findings-card">
+    <h2 class="section-title">5. QA Findings / Corrections Log Terminal</h2>
+    <div class="field-group">
+      <textarea id="general_remarks" style="min-height: 110px;" placeholder="Input wiring issues, deployment corrections, or telemetry remarks here..."></textarea>
+    </div>
+  </div>
+
+  <div class="action-panel">
+    <button type="submit" class="btn-submit">Commit Log Matrix To Device</button>
+    <button type="button" class="btn-copy" id="btn-copy-report">⚡ Auto-Generate &amp; Copy Clipboard Text Report</button>
+    <div id="validation-error" class="validation-error-msg"></div>
+    <div id="report-preview" class="report-preview-box"></div>
+  </div>
+
+</form>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const qaForm = document.getElementById("qaForm");
+    const radioButtons = document.querySelectorAll(".qa-radio");
+    const inputsAndTexts = document.querySelectorAll('#qaForm textarea, #qaForm input[type="text"], #qaForm input[type="number"], #qaForm select');
+    const inverterSelect = document.getElementById("inverter_brand");
+    const btnCopyReport = document.getElementById("btn-copy-report");
+
+    // Connect Form Submit and Copy Events natively to prevent reference scope crashes
+    if (qaForm) qaForm.addEventListener("submit", handleFormSubmission);
+    if (btnCopyReport) btnCopyReport.addEventListener("click", generateAndCopyReport);
+    if (inverterSelect) inverterSelect.addEventListener("change", (e) => toggleInverterChecklist(e.target.value));
+
+    loadFormPersistedData();
+    
+    // Listen for radio alterations to immediately process metrics
+    radioButtons.forEach(function(radio) {
+      radio.addEventListener("change", function(e) {
+        const inputName = e.target.name;
+        const inputValue = e.target.value;
+        
+        if (inputName === "smart_load") {
+          const container = document.getElementById("smart_load-container");
+          const detailsBlock = document.getElementById("smart_load-details");
+          container.style.display = "block";
+          detailsBlock.style.display = (inputValue === "fail") ? "block" : "none";
+        } else {
+          const detailsBlock = document.getElementById(inputName + "-details");
+          if (detailsBlock) {
+            detailsBlock.style.display = (inputValue === "fail") ? "block" : "none";
+          }
+        }
+        
+        localStorage.setItem("qa_" + inputName, inputValue);
+        updateCardProgress(e.target.closest(".card"));
+        updateGlobalDashboardMetrics();
+      });
+    });
+
+    inputsAndTexts.forEach(function(input) {
+      input.addEventListener("input", function(e) {
+        localStorage.setItem("qa_text_" + (e.target.id || e.target.name), e.target.value);
+      });
+    });
+
+    // Run layout verification check upon setup initialization
+    toggleInverterChecklist(inverterSelect.value);
+  });
+
+  function toggleInverterChecklist(brand) {
+    const deyeCard = document.getElementById("deye-card");
+    const sungrowCard = document.getElementById("sungrow-card");
+
+    // Clean dynamic setup validation parameters cleanly on toggle maps
+    if (brand === "sungrow") {
+      deyeCard.style.display = "none";
+      sungrowCard.style.display = "block";
+      setRequiredFields(sungrowCard, true);
+      setRequiredFields(deyeCard, false);
+      clearSectionRadios(deyeCard);
+    } else {
+      sungrowCard.style.display = "none";
+      deyeCard.style.display = "block";
+      setRequiredFields(deyeCard, true);
+      setRequiredFields(sungrowCard, false);
+      clearSectionRadios(sungrowCard);
+    }
+
+    localStorage.setItem("qa_text_inverter_brand", brand);
+    document.querySelectorAll(".qa-section").forEach(function(card) {
+      updateCardProgress(card);
+    });
+    updateGlobalDashboardMetrics();
+  }
+
+  function setRequiredFields(card, isRequired) {
+    // Collect unique parameter matrices to adjust active baseline targets dynamically
+    const names = new Set();
+    card.querySelectorAll(".qa-radio").forEach(radio => names.add(radio.name));
+    names.forEach(name => {
+      card.querySelectorAll(`input[name="${name}"]`).forEach(radio => {
+        if (isRequired) {
+          radio.setAttribute("required", "required");
+        } else {
+          radio.removeAttribute("required");
+        }
+      });
+    });
+  }
+
+  function clearSectionRadios(card) {
+    card.querySelectorAll(".qa-radio:checked").forEach(function(radio) {
+      radio.checked = false;
+      localStorage.removeItem("qa_" + radio.name);
+      const detailsBlock = document.getElementById(radio.name + "-details");
+      if (detailsBlock) detailsBlock.style.display = "none";
+      if (radio.name === "smart_load") {
+        document.getElementById("smart_load-container").style.display = "none";
+      }
+    });
+  }
+
+  function updateCardProgress(card) {
+    if (!card || card.style.display === "none" || card.id === "global-dashboard" || card.id === "findings-card") return;
+    
+    const items = card.querySelectorAll(".qa-item");
+    if (items.length === 0) return;
+
+    const checkedNames = new Set();
+    card.querySelectorAll(".qa-radio:checked").forEach(function(checkedRadio) {
+      checkedNames.add(checkedRadio.name);
+    });
+
+    const progressPercent = Math.round((checkedNames.size / items.length) * 100);
+    const progressBar = card.querySelector(".progress-bar");
+    
+    if (progressBar) {
+      progressBar.style.width = progressPercent + "%";
+      progressBar.textContent = progressPercent + "% Completed";
+      
+      if (progressPercent === 100) {
+        progressBar.style.background = "linear-gradient(90deg, #16a34a, #4ade80)";
+        progressBar.style.boxShadow = "0 0 12px rgba(74, 222, 128, 0.4)";
+      } else {
+        progressBar.style.background = "linear-gradient(90deg, #2563eb, #38bdf8)";
+        progressBar.style.boxShadow = "0 0 12px rgba(56, 189, 248, 0.4)";
+      }
+    }
+  }
+
+  function updateGlobalDashboardMetrics() {
+    const visibleRadios = Array.from(document.querySelectorAll(".card"))
+      .filter(function(card) { return card.style.display !== "none"; })
+      .flatMap(function(card) { return Array.from(card.querySelectorAll(".qa-radio")); });
+
+    const uniqueNames = new Set(visibleRadios.map(function(r) { return r.name; }));
+    const totalChecks = uniqueNames.size;
+
+    let passes = 0;
+    let failures = 0;
+
+    uniqueNames.forEach(function(name) {
+      const checkedRadio = document.querySelector(`input[name="${name}"]:checked`);
+      if (checkedRadio) {
+        if (checkedRadio.value === "pass") passes++;
+        if (checkedRadio.value === "fail") failures++;
+      }
+    });
+
+    const completed = passes + failures;
+    
+    // Core Engine Logic Fix: Calculate success percentage strictly based on PASS metrics, not completed answers!
+    const overallSuccessPercent = totalChecks > 0 ? Math.round((passes / totalChecks) * 100) : 0;
+
+    document.getElementById("stat-total").textContent = totalChecks;
+    document.getElementById("stat-completed").textContent = completed;
+    document.getElementById("stat-passes").textContent = passes;
+    document.getElementById("stat-failures").textContent = failures;
+
+    let criticalIssuesCount = 0;
+    document.querySelectorAll(".card").forEach(function(card) {
+      if (card.style.display !== "none") {
+        card.querySelectorAll(".qa-item-container").forEach(function(item) {
+          if (item.querySelector(".badge.critical")) {
+            const failChecked = item.querySelector(".qa-radio[value='fail']:checked");
+            if (failChecked) criticalIssuesCount++;
+          }
+        });
+      }
+    });
+
+    const critDisplay = document.getElementById("stat-critical");
+    const critBox = document.getElementById("stat-critical-container");
+    const passBox = document.getElementById("stat-passes-container");
+    const failBox = document.getElementById("stat-failures-container");
+    
+    critDisplay.textContent = criticalIssuesCount;
+    
+    // Re-adjust dashboard alerts visually if failures are detected
+    if (failures > 0) {
+      failBox.style.borderBottomColor = "var(--neon-red)";
+      passBox.style.borderBottomColor = "rgba(255,255,255,0.06)";
+    } else {
+      failBox.style.borderBottomColor = "rgba(255,255,255,0.06)";
+      passBox.style.borderBottomColor = "var(--neon-green)";
+    }
+
+    if (criticalIssuesCount > 0) {
+      critBox.style.borderBottomColor = "var(--neon-red)";
+      critDisplay.style.color = "var(--neon-red)";
+    } else {
+      critBox.style.borderBottomColor = "rgba(255,255,255,0.06)";
+      critDisplay.style.color = "var(--text-muted)";
+    }
+
+    const globalBar = document.getElementById("global-progress");
+    if (globalBar) {
+      globalBar.style.width = (totalChecks > 0 ? Math.round((completed / totalChecks) * 100) : 0) + "%";
+      
+      if (failures > 0) {
+        globalBar.textContent = overallSuccessPercent + "% PASS CAPACITY - ANOMALIES DETECTED";
+        globalBar.style.background = "linear-gradient(90deg, #dc2626, #f87171)";
+        globalBar.style.boxShadow = "0 0 12px rgba(248, 113, 113, 0.4)";
+      } else {
+        globalBar.textContent = (totalChecks > 0 ? Math.round((completed / totalChecks) * 100) : 0) + "% Operational Telemetry Checked";
+        if (completed === totalChecks && totalChecks > 0) {
+          globalBar.textContent = "100% UNIFIED SYSTEM PROFILE NOMINAL";
+          globalBar.style.background = "linear-gradient(90deg, #16a34a, #4ade80)";
+          globalBar.style.boxShadow = "0 0 12px rgba(74, 222, 128, 0.4)";
+        } else {
+          globalBar.style.background = "linear-gradient(90deg, #2563eb, #38bdf8)";
+          globalBar.style.boxShadow = "0 0 12px rgba(56, 189, 248, 0.4)";
+        }
+      }
+    }
+  }
+
+  function loadFormPersistedData() {
+    document.querySelectorAll(".qa-radio").forEach(function(radio) {
+      const savedVal = localStorage.getItem("qa_" + radio.name);
+      if (savedVal && radio.value === savedVal) {
+        radio.checked = true;
+        if (radio.name === "smart_load") {
+          document.getElementById("smart_load-container").style.display = "block";
+          if (savedVal === "fail") document.getElementById("smart_load-details").style.display = "block";
+        } else {
+          const detailsBlock = document.getElementById(radio.name + "-details");
+          if (detailsBlock && savedVal === "fail") detailsBlock.style.display = "block";
+        }
+      }
+    });
+
+    document.querySelectorAll('#qaForm textarea, #qaForm input[type="text"], #qaForm input[type="number"], #qaForm select').forEach(function(input) {
+      const savedText = localStorage.getItem("qa_text_" + (input.id || input.name));
+      if (savedText) input.value = savedText;
+    });
+  }
+
+  function generateAndCopyReport() {
+    const getRadioVal = function(name) {
+      const radio = document.querySelector(`input[name="${name}"]:checked`);
+      return radio ? radio.value.toUpperCase() : "UNCHECKED";
+    };
+
+    const techName = document.getElementById("technician_name").value || "NOT SPECIFIED";
+    const brand = document.getElementById("inverter_brand").value.toUpperCase();
+    const remarks = document.getElementById("general_remarks").value || "None";
+    
+    const baseLoad = document.getElementById("load_baseload").value || "0";
+    const indLoad = document.getElementById("load_induced").value || "0";
+    const targetLoad = (parseFloat(baseLoad) + parseFloat(indLoad)).toFixed(1);
+
+    let inverterReport = "";
+    if (brand === "DEYE") {
+      inverterReport = "[MODULE 2: OPERATING FIRMWARE PARAMETERS - DEYE Architecture]\n" +
+"- Grid Configuration Mode set to Puerto Rico (60Hz): " + getRadioVal("deye1") + "\n" +
+"- Zero Export suppression function engaged: " + getRadioVal("deye2") + "\n" +
+"- Max solar generation constraints configured: " + getRadioVal("deye3") + "\n" +
+"- Time of Use (TOU) chronograph maps loaded: " + getRadioVal("deye4");
+    } else {
+      inverterReport = "[MODULE 2: OPERATING FIRMWARE PARAMETERS - SUNGROW Architecture]\n" +
+"- Country Array Set adjusted to Others (60Hz): " + getRadioVal("sun1") + "\n" +
+"- Feed-in Limitation enabled & Value clamped at 0 kW: " + getRadioVal("sun2") + "\n" +
+"- Grid Telemetry Mode explicitly targeted to CT: " + getRadioVal("sun3") + "\n" +
+"- CT Ratio Calibration Configured: " + getRadioVal("sun4") + "\n" +
+"- Active Battery Configuration matched to Lithium Architecture: " + getRadioVal("sun5") + "\n" +
+"- EMS Intelligent Algorithm set to Self-Consumption profile: " + getRadioVal("sun6");
+    }
+
+    const timestamp = new Date().toLocaleString();
+
+    const reportText = "====================================================================\n" +
+"           ADVANCED CYBERNETIC QA FIELD ENGINE: REPORT LOG           \n" +
+"====================================================================\n" +
+"Timestamp: " + timestamp + "\n" +
+"Technician Credentials: " + techName + "\n" +
+"System Architecture: " + brand + " Hardware Matrix\n" +
+"--------------------------------------------------------------------\n\n" +
+"[MODULE 1: DC WIRING QA MATRIX]\n" +
+"- Correct DC polarity orientation mapping: " + getRadioVal("dc1") + "\n" +
+"- MC4 connection points properly crimped and seated: " + getRadioVal("dc2") + "\n" +
+"- Structural isolation verification (No exposed copper): " + getRadioVal("dc3") + "\n" +
+"- DC path routing completely secured inside containment conduit: " + getRadioVal("dc4") + "\n" +
+"- Proper cable tie structural support distribution: " + getRadioVal("dc5") + "\n\n" +
+inverterReport + "\n\n" +
+"[MODULE 3: AC WIRING INTERCONNECTION MATRIX]\n" +
+"- Correct thermal breaker sizing verification: " + getRadioVal("ac1") + "\n" +
+"- AC bus terminal conductors properly terminated: " + getRadioVal("ac2") + "\n" +
+"- Chassis system ground wire firmly connected: " + getRadioVal("ac3") + "\n" +
+"- Neutral conductor verification correct: " + getRadioVal("ac4") + "\n" +
+"- Thermal check validation (No overheating marks observed): " + getRadioVal("ac5") + "\n\n" +
+"[MODULE 4: SMART METER TELEMETRY QA]\n" +
+"- CT clamp-on physical directional orientation alignment: " + getRadioVal("smart1") + "\n" +
+"- Data link communication structural cable secured: " + getRadioVal("smart2") + "\n" +
+"- Import/export directional flow reading verified working: " + getRadioVal("smart3") + "\n\n" +
+"====================================================================\n" +
+"                  LOAD TEST ENGINE ANALYSIS SUB-MATRIX               \n" +
+"====================================================================\n" +
+"Test Status: " + getRadioVal("smart_load") + "\n\n" +
+"[Parameters Logged]\n" +
+"- Baseload Demand: " + baseLoad + " kW\n" +
+"- Induced Heavy Load: " + indLoad + " kW\n" +
+"- Calculated Total Target Load Profile: " + targetLoad + " kW\n\n" +
+"[Telemetry Discrepancies / Fault Log details]\n" +
+"- Signatures/Correction logs: \n" +
+"  Fault Log: " + (document.getElementById("smart_load_reason").value || "N/A") + "\n" +
+"  Resolution Applied: " + (document.getElementById("smart_load_correction").value || "N/A") + "\n\n" +
+"--------------------------------------------------------------------\n" +
+"[MODULE 5: CENTRAL OPERATOR LOG TERMINAL]\n" +
+"General Remarks & Deployment Corrections:\n" +
+remarks + "\n\n" +
+"====================================================================\n" +
+"   METRICS SUMMARY: " + document.getElementById("stat-total").textContent + " TOTAL | " + document.getElementById("stat-passes").textContent + " PASS | " + document.getElementById("stat-failures").textContent + " ANOMALIES\n" +
+"====================================================================";
+
+    navigator.clipboard.writeText(reportText).then(function() {
+      const preview = document.getElementById("report-preview");
+      preview.style.display = "block";
+      preview.textContent = reportText;
+      alert("⚡ COPIED! Complete system report compiled and transferred directly to your device clipboard storage.");
+    }).catch(function(err) {
+      alert("Failed to write automatically to system clipboard. Please copy text inside the layout preview window manually.");
+    });
+  }
+
+  function handleFormSubmission(event) {
+    event.preventDefault();
+    const errorAlert = document.getElementById("validation-error");
+    
+    const visibleCards = Array.from(document.querySelectorAll(".card")).filter(function(c) {
+      return c.style.display !== "none" && !c.id.includes("dashboard") && c.id !== "findings-card";
+    });
+    
+    let totalChecks = 0;
+    let answeredChecks = 0;
+    let anomaliesCount = 0;
+
+    visibleCards.forEach(function(card) {
+      totalChecks += card.querySelectorAll(".qa-item").length;
+      answeredChecks += card.querySelectorAll(".qa-radio:checked").length;
+      anomaliesCount += card.querySelectorAll(".qa-radio[value='fail']:checked").length;
+    });
+    
+    if (answeredChecks < totalChecks) {
+      errorAlert.style.display = "block";
+      errorAlert.textContent = `CRITICAL FAILURE: Verification matrices incomplete. Committed data points: [${answeredChecks}/${totalChecks}].`;
+      errorAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return false;
+    }
+    
+    // Core Logic Fix Check: Block success popups if anomalies exist
+    if (anomaliesCount > 0) {
+      errorAlert.style.display = "block";
+      errorAlert.textContent = `CRITICAL ANOMALIES RECORDED: ${anomaliesCount} parameter failures are logged. Resolve issues before full sign-off certification.`;
+      alert(`⚠ FIELD MATRICES COMMITTED WITH ANOMALIES:\nSystem profile logged ${anomaliesCount} failures. Ensure correction and mitigation signatures are explicitly entered before sync completion.`);
+    } else {
+      errorAlert.style.display = "none";
+      alert("⚡ SUCCESS: Engineering telemetry records successfully finalized and logged into browser local memory storage banks.");
+    }
+  }
+</script>
+
+
+<script src="./script.js"></script></body></html>
